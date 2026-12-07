@@ -53,7 +53,7 @@ def torch_reference(enc, mel: np.ndarray) -> np.ndarray:
     """The HF encoder output for `mel` ([1, 80, 3000] fp32); returns [1500, 384]."""
     import torch
     with torch.no_grad():
-        return enc(torch.from_numpy(mel)).last_hidden_state.numpy()[0]
+        return enc(torch.from_numpy(mel).to(next(enc.parameters()).dtype)).last_hidden_state.float().numpy()[0]
 
 
 def mel_input(seed: int = 0) -> np.ndarray:
